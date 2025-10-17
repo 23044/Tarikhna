@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   BookOpenIcon,
@@ -12,6 +12,30 @@ import {
 } from "@heroicons/react/24/outline";
 
 const HomePage: React.FC = () => {
+  // Images pour le carousel
+  const heroImages = [
+    '/images/hero/richat.jpg',
+    '/images/hero/sahara.jpg',
+    '/images/hero/sahara2.jpg',
+    '/images/hero/mosque_saudi.jpg',
+    '/images/hero/Blanc_a.webp',
+    '/images/hero/L\'erg Amatlich.jfif',
+    '/images/hero/Les dunes d\'Azougui et de Tergit.jpg'
+  ];
+
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  // Rotation automatique des images toutes les 5 secondes
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prevIndex) => 
+        (prevIndex + 1) % heroImages.length
+      );
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [heroImages.length]);
+
   const features = [
     {
       icon: BookOpenIcon,
@@ -54,8 +78,42 @@ const HomePage: React.FC = () => {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-mauritania-green via-green-600 to-mauritania-gold text-white">
+      <section className="relative text-white overflow-hidden">
+        {/* Images en arrière-plan avec transition */}
+        <div className="absolute inset-0">
+          {heroImages.map((image, index) => (
+            <div
+              key={index}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                index === currentImageIndex ? 'opacity-100' : 'opacity-0'
+              }`}
+              style={{
+                backgroundImage: `url(${image})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                backgroundRepeat: 'no-repeat'
+              }}
+            />
+          ))}
+        </div>
+        
+        {/* Overlay léger pour la lisibilité du texte */}
         <div className="absolute inset-0 bg-black opacity-20"></div>
+        
+        {/* Indicateurs de pagination */}
+        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2 z-10">
+          {heroImages.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentImageIndex(index)}
+              className={`w-3 h-3 rounded-full transition-colors ${
+                index === currentImageIndex 
+                  ? 'bg-white' 
+                  : 'bg-white/50 hover:bg-white/75'
+              }`}
+            />
+          ))}
+        </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
           <div className="text-center">
             <h1 className="text-4xl md:text-6xl font-bold mb-6 fade-in">
@@ -75,13 +133,13 @@ const HomePage: React.FC = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center fade-in">
               <Link
                 to="/histoire"
-                className="bg-white text-mauritania-green px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
+                className="bg-white text-[#c8793c] px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors"
               >
                 Explorer l'Histoire
               </Link>
               <Link
                 to="/cultures"
-                className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-mauritania-green transition-colors"
+                className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-[#c8793c] transition-colors"
               >
                 Découvrir les Cultures
               </Link>
@@ -183,7 +241,7 @@ const HomePage: React.FC = () => {
                   Partagez vos connaissances, documents ou témoignages pour
                   enrichir notre patrimoine commun.
                 </p>
-                <button className="bg-white text-mauritania-green px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                <button className="bg-white text-[#c8793c] px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
                   Contribuer Maintenant
                 </button>
               </div>

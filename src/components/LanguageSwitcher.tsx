@@ -19,7 +19,7 @@ const LanguageSwitcher: React.FC = () => {
   return (
     <button
       onClick={toggleLanguage}
-      className="flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-mauritania-green hover:bg-gray-50 transition-colors"
+      className="flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-[#c8793c] hover:bg-gray-50 transition-colors"
     >
       <GlobeAltIcon className="h-4 w-4" />
       <span className="text-lg">{currentLanguage?.flag}</span>

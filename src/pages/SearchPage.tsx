@@ -195,7 +195,7 @@ const SearchPage: React.FC = () => {
                     <p className="text-gray-600 mb-4">{result.description}</p>
                     <a
                       href={result.url}
-                      className="text-mauritania-green hover:text-green-600 font-medium"
+                      className="text-[#c8793c] hover:opacity-80 font-medium"
                     >
                       Lire la suite →
                     </a>
